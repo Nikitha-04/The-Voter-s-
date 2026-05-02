@@ -1,0 +1,153 @@
+/* ============================================
+   VOTER'S ROADMAP — Design Tokens
+   Light & Dark theme via data-theme attribute
+   ============================================ */
+
+:root,
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg-primary: #F8F7FF;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F0EEFF;
+  --bg-hero: linear-gradient(135deg, #E8E5FF 0%, #F0F4FF 40%, #FFE8EE 100%);
+  --bg-section-alt: #F3F1FF;
+
+  /* Text */
+  --text-primary: #1A1930;
+  --text-secondary: #6B6B8D;
+  --text-heading: #0F0E17;
+  --text-inverse: #FFFFFF;
+
+  /* Accents */
+  --accent-primary: #6C63FF;
+  --accent-primary-hover: #5A52E0;
+  --accent-primary-light: rgba(108, 99, 255, 0.1);
+  --accent-secondary: #FF6584;
+  --accent-secondary-hover: #E8506E;
+  --accent-success: #2CB67D;
+  --accent-success-light: rgba(44, 182, 125, 0.1);
+  --accent-warning: #FF8906;
+  --accent-warning-light: rgba(255, 137, 6, 0.1);
+  --accent-danger: #E53170;
+  --accent-info: #3DA9FC;
+  --accent-info-light: rgba(61, 169, 252, 0.12);
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(108, 99, 255, 0.15);
+  --glass-shadow: 0 8px 32px rgba(108, 99, 255, 0.08);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(108, 99, 255, 0.06);
+  --shadow-md: 0 4px 16px rgba(108, 99, 255, 0.1);
+  --shadow-lg: 0 8px 32px rgba(108, 99, 255, 0.12);
+  --shadow-xl: 0 16px 48px rgba(108, 99, 255, 0.16);
+
+  /* Borders */
+  --border-color: rgba(108, 99, 255, 0.12);
+  --border-color-strong: rgba(108, 99, 255, 0.25);
+
+  /* Misc */
+  --navbar-bg: rgba(255, 255, 255, 0.8);
+  --stepper-track: #E0DDFF;
+  --map-overlay: rgba(255, 255, 255, 0.9);
+  --queue-low: #2CB67D;
+  --queue-medium: #FF8906;
+  --queue-high: #E53170;
+  --timeline-line: #D0CCFF;
+  --modal-overlay: rgba(15, 14, 23, 0.5);
+}
+
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg-primary: #0F0E17;
+  --bg-secondary: #1A1930;
+  --bg-card: #232244;
+  --bg-card-hover: #2D2B5A;
+  --bg-hero: linear-gradient(135deg, #1A1830 0%, #0F0E17 40%, #1E1535 100%);
+  --bg-section-alt: #161530;
+
+  /* Text */
+  --text-primary: #FFFFFE;
+  --text-secondary: #A7A9BE;
+  --text-heading: #FFFFFE;
+  --text-inverse: #0F0E17;
+
+  /* Accents */
+  --accent-primary: #7F78FF;
+  --accent-primary-hover: #9A94FF;
+  --accent-primary-light: rgba(127, 120, 255, 0.15);
+  --accent-secondary: #FF7E98;
+  --accent-secondary-hover: #FF9AB0;
+  --accent-success: #3FC68E;
+  --accent-success-light: rgba(63, 198, 142, 0.15);
+  --accent-warning: #FFA02E;
+  --accent-warning-light: rgba(255, 160, 46, 0.15);
+  --accent-danger: #FF4081;
+  --accent-info: #5DBDFF;
+  --accent-info-light: rgba(93, 189, 255, 0.15);
+
+  /* Glass */
+  --glass-bg: rgba(30, 28, 60, 0.7);
+  --glass-border: rgba(127, 120, 255, 0.2);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.4);
+
+  /* Borders */
+  --border-color: rgba(127, 120, 255, 0.15);
+  --border-color-strong: rgba(127, 120, 255, 0.3);
+
+  /* Misc */
+  --navbar-bg: rgba(15, 14, 23, 0.85);
+  --stepper-track: #2D2B5A;
+  --map-overlay: rgba(15, 14, 23, 0.9);
+  --queue-low: #3FC68E;
+  --queue-medium: #FFA02E;
+  --queue-high: #FF4081;
+  --timeline-line: #3D3A70;
+  --modal-overlay: rgba(0, 0, 0, 0.7);
+}
+
+/* Spacing Scale */
+:root {
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 50px;
+  --radius-circle: 50%;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.35s ease;
+  --transition-slow: 0.5s ease;
+  --transition-theme: 0.4s ease;
+
+  /* Z-index */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+
+  /* Container */
+  --container-max: 1200px;
+  --container-narrow: 800px;
+}

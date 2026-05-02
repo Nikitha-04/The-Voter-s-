@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Vote — Your interactive guide to voting in India.">
+  <title>My Vote — Your Guide to Voting in India</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/registration.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>">
+</head>
+<body>
+
+<!-- Mobile toggle -->
+<button class="sidebar__mobile-toggle" id="sidebar-toggle" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+<div class="sidebar__overlay" id="sidebar-overlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <a href="#" class="sidebar__logo">
+    <svg class="sidebar__logo-icon" width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="22" y="8" width="20" height="48" rx="10" fill="#F5C6A0"/>
+      <rect x="22" y="8" width="20" height="12" rx="6" fill="#2563EB"/>
+      <rect x="26" y="20" width="12" height="2" rx="1" fill="#E8B894"/>
+      <rect x="26" y="30" width="12" height="2" rx="1" fill="#E8B894"/>
+    </svg>
+    <span>My <span class="gradient-text">Vote</span></span>
+  </a>
+  <nav class="sidebar__nav">
+    <a href="#hero" class="sidebar__link sidebar__link--active" data-section="hero">
+      <span class="sidebar__icon">🏠</span><span class="sidebar__label">Home</span>
+    </a>
+    <a href="#registration" class="sidebar__link" data-section="registration">
+      <span class="sidebar__icon">📋</span><span class="sidebar__label">Register</span>
+    </a>
+    <a href="#finder" class="sidebar__link" data-section="finder">
+      <span class="sidebar__icon">📍</span><span class="sidebar__label">Find Station</span>
+    </a>
+    <a href="#queue" class="sidebar__link" data-section="queue">
+      <span class="sidebar__icon">⏱️</span><span class="sidebar__label">Queue Status</span>
+    </a>
+    <a href="#timeline" class="sidebar__link" data-section="timeline">
+      <span class="sidebar__icon">📅</span><span class="sidebar__label">Timeline</span>
+    </a>
+    <div class="sidebar__divider"></div>
+    <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="sidebar__link">
+      <span class="sidebar__icon">🔗</span><span class="sidebar__label">NVSP Portal</span>
+    </a>
+    <a href="https://eci.gov.in" target="_blank" rel="noopener noreferrer" class="sidebar__link">
+      <span class="sidebar__icon">🏛️</span><span class="sidebar__label">ECI Official</span>
+    </a>
+  </nav>
+  <div class="sidebar__footer">
+    <button class="sidebar__theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+      <span>Theme</span><span id="theme-icon">🌙</span>
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <!-- HERO -->
+  <section class="hero section" id="hero">
+    <div class="hero__bg-shapes"><div class="hero__shape"></div><div class="hero__shape"></div><div class="hero__shape"></div></div>
+    <div class="container">
+      <div class="hero__inner">
+        <div class="hero__content reveal">
+          <div class="hero__badge"><span>🇮🇳</span><span>India's Election Guide 2026</span></div>
+          <h1 class="hero__title"><span id="typed-text" class="hero__typed-text"></span></h1>
+          <p class="hero__subtitle">From registration to casting your vote, we guide you through every step — simply and visually.</p>
+          <div class="hero__ctas">
+            <a href="#registration" class="btn btn--primary btn--lg">📋 Start Your Journey</a>
+            <a href="#finder" class="btn btn--secondary btn--lg">📍 Find My Station</a>
+          </div>
+        </div>
+        <div class="hero__visual reveal">
+          <img src="assets/images/hero-banner.png" alt="Voting process" class="hero__image">
+        </div>
+      </div>
+      <div class="hero__stats reveal">
+        <div class="hero__stat"><div class="hero__stat-value">96.8Cr</div><div class="hero__stat-label">Registered Voters</div></div>
+        <div class="hero__stat"><div class="hero__stat-value">10.5L</div><div class="hero__stat-label">Polling Stations</div></div>
+        <div class="hero__stat"><div class="hero__stat-value">28+8</div><div class="hero__stat-label">States & UTs</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POLLING PROCESS -->
+  <section class="section polling-process" id="polling-process">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__badge">🗳️ Polling Process</span>
+        <h2>Voting is simple: <span class="gradient-text">follow 3 steps</span></h2>
+        <p>Learn what happens at the polling station and why each rule protects your vote.</p>
+      </div>
+
+      <div class="polling-stepper reveal" aria-label="Polling process steps">
+        <div class="polling-stepper__track" role="tablist" aria-label="Polling process">
+          <button class="polling-stepper__tab polling-stepper__tab--active" type="button" role="tab" aria-selected="true" aria-controls="polling-step-queueing" id="polling-tab-queueing" data-step="queueing">
+            <span class="polling-stepper__number">1</span>
+            <span>Queueing</span>
+          </button>
+          <button class="polling-stepper__tab" type="button" role="tab" aria-selected="false" aria-controls="polling-step-verification" id="polling-tab-verification" data-step="verification">
+            <span class="polling-stepper__number">2</span>
+            <span>Verification</span>
+          </button>
+          <button class="polling-stepper__tab" type="button" role="tab" aria-selected="false" aria-controls="polling-step-voting" id="polling-tab-voting" data-step="voting">
+            <span class="polling-stepper__number">3</span>
+            <span>Voting</span>
+          </button>
+        </div>
+
+        <div class="polling-stepper__panels">
+          <article class="card polling-step polling-step--active" id="polling-step-queueing" role="tabpanel" aria-labelledby="polling-tab-queueing" data-step-panel="queueing">
+            <div class="polling-step__icon">👥</div>
+            <div class="polling-step__content">
+              <span class="badge badge--low">Orderly process</span>
+              <h3>Join the queue</h3>
+              <p>Stand in line and wait for your turn at the polling station. Follow the instructions given by polling staff.</p>
+              <button class="polling-step__why" type="button" aria-expanded="true">Why it matters</button>
+              <p class="polling-step__reason">A queue keeps the booth calm, fair, and accessible so every voter gets an equal turn without confusion.</p>
+            </div>
+          </article>
+
+          <article class="card polling-step" id="polling-step-verification" role="tabpanel" aria-labelledby="polling-tab-verification" data-step-panel="verification" hidden>
+            <div class="polling-step__icon">🪪</div>
+            <div class="polling-step__content">
+              <span class="badge badge--medium">Security check</span>
+              <h3>Verify your identity</h3>
+              <p>The polling officer checks your name in the voter list, verifies your ID, and applies indelible ink.</p>
+              <button class="polling-step__why" type="button" aria-expanded="true">Why it matters</button>
+              <p class="polling-step__reason">Verification prevents impersonation and repeat voting, which protects the integrity of the election.</p>
+            </div>
+          </article>
+
+          <article class="card polling-step" id="polling-step-voting" role="tabpanel" aria-labelledby="polling-tab-voting" data-step-panel="voting" hidden>
+            <div class="polling-step__icon">✅</div>
+            <div class="polling-step__content">
+              <span class="badge badge--high">Private choice</span>
+              <h3>Cast your ballot</h3>
+              <p>Go to the voting compartment and cast your vote privately. Confirm your vote as instructed by the polling staff.</p>
+              <button class="polling-step__why" type="button" aria-expanded="true">Why it matters</button>
+              <p class="polling-step__reason">Privacy protects democracy because your choice stays yours, free from pressure or influence.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="polling-stepper__controls" aria-label="Polling process controls">
+          <button class="btn btn--secondary btn--sm" type="button" id="polling-prev">← Previous</button>
+          <button class="btn btn--primary btn--sm" type="button" id="polling-next">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features-section">
+    <div class="container">
+      <div class="features reveal--stagger reveal">
+        <div class="card feature-card">
+          <img src="assets/images/voter-registration.png" alt="Register" class="feature-card__image">
+          <h3 class="feature-card__title">Registration Tracker</h3>
+          <p class="feature-card__text">Step-by-step guide to register, verify, and update your voter details.</p>
+          <a href="#registration" class="btn btn--secondary btn--sm">Get Started →</a>
+        </div>
+        <div class="card feature-card">
+          <img src="assets/images/polling-station.png" alt="Find Station" class="feature-card__image">
+          <h3 class="feature-card__title">Polling Station Finder</h3>
+          <p class="feature-card__text">Find your polling station on the map — anywhere in India.</p>
+          <a href="#finder" class="btn btn--secondary btn--sm">Find Now →</a>
+        </div>
+        <div class="card feature-card">
+          <img src="assets/images/queue-status.png" alt="Queue" class="feature-card__image">
+          <h3 class="feature-card__title">Live Queue Status</h3>
+          <p class="feature-card__text">Check real-time crowd levels at polling booths.</p>
+          <a href="#queue" class="btn btn--secondary btn--sm">Check Status →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION -->
+  <section class="section section--alt" id="registration">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__badge">📋 Voter Registration</span>
+        <h2>Do you have a <span class="gradient-text">Voter ID?</span></h2>
+        <p>Select your situation below and we'll guide you through the right steps.</p>
+      </div>
+
+      <!-- Two-path selector -->
+      <div class="reg-path-selector reveal" id="reg-path-selector">
+        <button class="reg-path-btn" id="path-yes" data-path="has-id">
+          <span class="reg-path-btn__icon">✅</span>
+          <span class="reg-path-btn__title">Yes, I have a Voter ID</span>
+          <span class="reg-path-btn__desc">Find station, check details, or update info</span>
+        </button>
+        <button class="reg-path-btn" id="path-no" data-path="no-id">
+          <span class="reg-path-btn__icon">🆕</span>
+          <span class="reg-path-btn__title">No, I don't have one yet</span>
+          <span class="reg-path-btn__desc">Check eligibility & apply for Voter ID</span>
+        </button>
+      </div>
+
+      <!-- PATH A: Has Voter ID -->
+      <div class="reg-panel" id="panel-has-id" style="display:none;">
+        <div class="reg-panel__header reveal">
+          <button class="btn btn--secondary btn--sm reg-back-btn" id="back-from-has">← Back</button>
+          <h3>I have a Voter ID — <span class="gradient-text">What do you need?</span></h3>
+        </div>
+        <div class="reg-options reveal--stagger reveal" id="has-id-options">
+          <div class="card reg-option-card" data-option="find-station">
+            <div class="card__icon card__icon--primary">📍</div>
+            <h4 class="card__title">Find My Polling Station</h4>
+            <p class="card__text">Locate your assigned polling booth using your Voter ID or address.</p>
+            <a href="#finder" class="btn btn--primary btn--sm" style="margin-top:var(--space-md);">Go to Finder →</a>
+          </div>
+          <div class="card reg-option-card" data-option="check-details">
+            <div class="card__icon card__icon--success">🔍</div>
+            <h4 class="card__title">Check My Details</h4>
+            <p class="card__text">Verify your name, address, and other details on the electoral roll.</p>
+            <div id="check-details-form" style="margin-top:var(--space-md);">
+              <div class="form-group">
+                <input type="text" class="form-input" id="check-epic" placeholder="Enter EPIC Number (e.g., ABC1234567)" maxlength="10" style="text-transform:uppercase;">
+              </div>
+              <button class="btn btn--primary btn--sm" id="check-details-btn" style="width:100%;">🔍 Check Now</button>
+              <div id="check-result" style="margin-top:var(--space-md);"></div>
+            </div>
+          </div>
+          <div class="card reg-option-card" data-option="update-details">
+            <div class="card__icon card__icon--warning">✏️</div>
+            <h4 class="card__title">Update / Change Details</h4>
+            <p class="card__text">Change your address, name, photo, or shift constituency.</p>
+            <div style="margin-top:var(--space-md);">
+              <select class="form-select" id="update-type-select">
+                <option value="address">📍 Change Address (same constituency)</option>
+                <option value="shift">🏠 Shifted to new constituency</option>
+                <option value="correction">✏️ Correct name / details</option>
+                <option value="photo">📷 Update photograph</option>
+              </select>
+              <div id="update-info-box" class="card" style="margin-top:var(--space-md); padding:var(--space-md); background:var(--accent-info-light); border:1px solid var(--accent-info);">
+                <p style="color:var(--accent-info);font-weight:600;">📋 Form: 8</p>
+                <p style="color:var(--text-secondary);font-size:0.9rem;">Use Form 8 for shifting residence, correction, replacement EPIC, or PwD marking.</p>
+              </div>
+              <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn--coral btn--sm" style="margin-top:var(--space-md);">🔗 Go to NVSP Portal</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATH B: No Voter ID -->
+      <div class="reg-panel" id="panel-no-id" style="display:none;">
+        <div class="reg-panel__header reveal">
+          <button class="btn btn--secondary btn--sm reg-back-btn" id="back-from-no">← Back</button>
+          <h3>Apply for your <span class="gradient-text">Voter ID</span></h3>
+        </div>
+
+        <!-- Eligibility checks -->
+        <div class="reg-eligibility reveal">
+          <div class="card" style="padding:var(--space-xl);">
+            <h4 style="margin-bottom:var(--space-lg);color:var(--accent-primary);">Step 1: Check Your Eligibility</h4>
+            <div class="checkbox-group"><input type="checkbox" id="el-age"><label for="el-age">I am 18 years of age or older (or will be by the qualifying date)</label></div>
+            <div class="checkbox-group"><input type="checkbox" id="el-citizen"><label for="el-citizen">I am a citizen of India</label></div>
+            <div class="checkbox-group"><input type="checkbox" id="el-resident"><label for="el-resident">I am an ordinary resident of the constituency where I wish to register</label></div>
+            <div class="checkbox-group"><input type="checkbox" id="el-sound"><label for="el-sound">I am of sound mind and not disqualified by law</label></div>
+            <div id="elig-result" style="margin-top:var(--space-lg);display:none;"></div>
+          </div>
+        </div>
+
+        <!-- Documents (shown after eligibility) -->
+        <div class="reg-documents reveal" id="docs-section" style="display:none;">
+          <div class="card" style="padding:var(--space-xl);margin-top:var(--space-xl);">
+            <h4 style="margin-bottom:var(--space-lg);color:var(--accent-primary);">Step 2: Required Documents</h4>
+            <p style="color:var(--text-secondary);margin-bottom:var(--space-md);">Keep these ready before applying:</p>
+            <div class="checkbox-group"><input type="checkbox" id="d-photo"><label for="d-photo">📷 Recent passport-size photograph</label></div>
+            <div class="checkbox-group"><input type="checkbox" id="d-age"><label for="d-age">📄 Age proof — Birth certificate, Aadhaar, Passport, PAN, Marksheet</label></div>
+            <div class="checkbox-group"><input type="checkbox" id="d-address"><label for="d-address">🏠 Address proof — Aadhaar, Utility bill, Bank passbook, Ration card</label></div>
+            <div class="checkbox-group"><input type="checkbox" id="d-id"><label for="d-id">🪪 Identity proof — Aadhaar, Driving License, PAN Card</label></div>
+          </div>
+        </div>
+
+        <!-- How to apply (shown after documents) -->
+        <div class="reg-apply reveal" id="apply-section" style="display:none;">
+          <div class="card" style="padding:var(--space-xl);margin-top:var(--space-xl);">
+            <h4 style="margin-bottom:var(--space-lg);color:var(--accent-primary);">Step 3: How to Apply</h4>
+            <div class="tabs" id="apply-tabs">
+              <button class="tab tab--active" data-tab="online">🌐 Online</button>
+              <button class="tab" data-tab="offline">🏢 Offline</button>
+            </div>
+            <div id="apply-online">
+              <ol style="list-style:decimal;padding-left:var(--space-xl);color:var(--text-secondary);line-height:2.2;">
+                <li>Visit <strong style="color:var(--accent-primary);">voters.eci.gov.in</strong> (NVSP Portal)</li>
+                <li>Click <strong>"New Voter Registration"</strong> → fill <strong>Form 6</strong></li>
+                <li>Upload photograph and supporting documents</li>
+                <li>Select your State → District → Assembly Constituency</li>
+                <li>Submit and note your <strong>Reference ID</strong></li>
+                <li>A Booth Level Officer (BLO) will visit for verification</li>
+                <li>Once approved, your <strong>EPIC (Voter ID)</strong> is generated</li>
+              </ol>
+              <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" style="margin-top:var(--space-lg);">🔗 Apply on NVSP Portal</a>
+            </div>
+            <div id="apply-offline" style="display:none;">
+              <ol style="list-style:decimal;padding-left:var(--space-xl);color:var(--text-secondary);line-height:2.2;">
+                <li>Get <strong>Form 6</strong> from your Electoral Registration Office (ERO)</li>
+                <li>Fill in personal details in block letters</li>
+                <li>Attach photo and self-attested document copies</li>
+                <li>Submit to your <strong>ERO or Assistant ERO</strong></li>
+                <li>Collect acknowledgment receipt</li>
+                <li>BLO visits for address verification</li>
+                <li>EPIC card issued after approval</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="card" style="padding:var(--space-xl);margin-top:var(--space-xl);background:var(--accent-primary-light);border:1.5px solid var(--accent-primary);">
+            <h4 style="margin-bottom:var(--space-sm);color:var(--accent-primary);">📌 Quick Summary</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);font-size:0.9rem;color:var(--text-secondary);">
+              <div><strong>Form:</strong> Form 6</div>
+              <div><strong>Fee:</strong> Free</div>
+              <div><strong>Processing:</strong> ~30 days</div>
+              <div><strong>Min. Age:</strong> 18 years</div>
+              <div><strong>Apply:</strong> voters.eci.gov.in</div>
+              <div><strong>Helpline:</strong> 1950</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- POLLING FINDER -->
+  <section class="section" id="finder">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__badge">📍 Locate Your Booth</span>
+        <h2>Polling Station <span class="gradient-text">Finder</span></h2>
+        <p>Find your assigned polling station anywhere in India.</p>
+      </div>
+      <div class="finder__layout reveal">
+        <div class="finder__sidebar">
+          <div class="demo-notice" role="note">
+            Demo mode: station locations and queue estimates are sample data. Use the official ECI voter portal for real voter details.
+          </div>
+          <div class="card" style="padding:var(--space-xl);">
+            <h4 style="margin-bottom:var(--space-lg);">🔍 Search Your Station</h4>
+            <div class="form-group"><label class="form-label" for="finder-state">State / UT</label><select class="form-select" id="finder-state"><option value="">Select State</option></select></div>
+            <div class="form-group"><label class="form-label" for="finder-district">District</label><select class="form-select" id="finder-district" disabled><option value="">Select District</option></select></div>
+            <div class="form-group"><label class="form-label" for="finder-constituency">Constituency</label><select class="form-select" id="finder-constituency" disabled><option value="">Select Constituency</option></select></div>
+            <button class="btn btn--primary" id="finder-search" style="width:100%;">📍 Find Stations</button>
+            <div class="finder__or-divider" style="margin:var(--space-lg) 0;">or</div>
+            <button class="btn btn--secondary" id="finder-gps" style="width:100%;">📡 Use My Location</button>
+          </div>
+          <div class="finder__station-info glass-panel" id="finder-station-info">
+            <h4 class="finder__station-name" id="finder-sname"></h4>
+            <div class="finder__station-detail"><span>📍</span><span id="finder-saddr"></span></div>
+            <div class="finder__station-detail"><span>🕐</span><span id="finder-stime"></span></div>
+            <div class="finder__station-detail"><span>♿</span><span id="finder-saccess"></span></div>
+            <div class="finder__station-detail"><span>👥</span><span>Queue: </span><span id="finder-squeue" class="badge badge--low">Low</span></div>
+          </div>
+        </div>
+        <div class="finder__map-container"><div id="polling-map"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEUE STATUS -->
+  <section class="section section--alt" id="queue">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__badge">⏱️ Real-Time Updates</span>
+        <h2>Digital Queue <span class="gradient-text">Status</span></h2>
+        <p>Check live crowd levels at polling stations.</p>
+      </div>
+      <div style="text-align:center;margin-bottom:var(--space-2xl);" class="reveal">
+        <p class="demo-notice demo-notice--inline" role="note">Queue reports are saved only in this browser for demo purposes.</p>
+        <button class="btn btn--coral" id="queue-report-btn">📢 Report Wait Time at My Booth</button>
+      </div>
+      <div class="queue__grid reveal--stagger reveal" id="queue-grid"></div>
+      <div class="queue__bar-chart reveal" style="margin-top:var(--space-3xl);">
+        <h3 style="text-align:center;margin-bottom:var(--space-lg);">📊 Average Wait Times Today</h3>
+        <div class="bar-chart" id="queue-bar-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section" id="timeline">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__badge">📅 Key Dates</span>
+        <h2>Election <span class="gradient-text">Timeline</span></h2>
+        <p>Stay informed about important election milestones.</p>
+      </div>
+      <div class="countdown reveal" id="countdown">
+        <div class="countdown__unit"><div class="countdown__value" id="cd-days">00</div><div class="countdown__label">Days</div></div>
+        <div class="countdown__unit"><div class="countdown__value" id="cd-hours">00</div><div class="countdown__label">Hours</div></div>
+        <div class="countdown__unit"><div class="countdown__value" id="cd-mins">00</div><div class="countdown__label">Minutes</div></div>
+        <div class="countdown__unit"><div class="countdown__value" id="cd-secs">00</div><div class="countdown__label">Seconds</div></div>
+      </div>
+      <p style="text-align:center;margin-bottom:var(--space-3xl);color:var(--text-secondary);" class="reveal" id="countdown-label">until Election Day</p>
+      <div class="timeline reveal" id="timeline-container"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__text">🗳️ My Vote — Empowering every citizen to vote with confidence.</p>
+        <div class="footer__links">
+          <a href="https://eci.gov.in" target="_blank" rel="noopener noreferrer" class="footer__link">ECI Official</a>
+          <a href="https://voters.eci.gov.in" target="_blank" rel="noopener noreferrer" class="footer__link">NVSP Portal</a>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:var(--space-xl);font-size:0.8rem;color:var(--text-secondary);">Built with ❤️ for Indian democracy. Not affiliated with ECI.</p>
+    </div>
+  </footer>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay"></div>
+<div class="modal" id="queue-modal" role="dialog" aria-modal="true" aria-labelledby="queue-modal-title" aria-hidden="true" tabindex="-1">
+  <div class="modal__header"><h3 id="queue-modal-title">📢 Report Wait Time</h3><button class="modal__close" id="modal-close" aria-label="Close report wait time dialog">✕</button></div>
+  <div class="form-group"><label class="form-label" for="report-station">Polling Station</label><select class="form-select" id="report-station"><option value="">Choose...</option></select></div>
+  <div class="form-group">
+    <label class="form-label">Crowd Level</label>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md);">
+      <button class="btn btn--sm crowd-level-btn" data-level="low" style="background:var(--accent-success-light);color:var(--accent-success);border:2px solid transparent;">🟢 Low</button>
+      <button class="btn btn--sm crowd-level-btn" data-level="medium" style="background:var(--accent-warning-light);color:var(--accent-warning);border:2px solid transparent;">🟡 Med</button>
+      <button class="btn btn--sm crowd-level-btn" data-level="high" style="background:rgba(229,49,112,0.1);color:var(--accent-danger);border:2px solid transparent;">🔴 High</button>
+    </div>
+  </div>
+  <div class="form-group"><label class="form-label" for="report-wait">Wait (minutes)</label><input type="number" class="form-input" id="report-wait" placeholder="e.g., 15" min="0" max="300"></div>
+  <div class="form-group"><label class="form-label" for="report-comment">Comment (optional)</label><input type="text" class="form-input" id="report-comment" placeholder="e.g., Only 2 counters open"></div>
+  <button class="btn btn--primary" id="report-submit" style="width:100%;margin-top:var(--space-md);">✅ Submit Report</button>
+</div>
+<section class="assistant-panel" id="assistant-panel" aria-labelledby="assistant-title">
+  <button class="assistant-panel__toggle" id="assistant-toggle" aria-controls="assistant-body" aria-expanded="false">
+    Ask Assistant
+  </button>
+  <div class="assistant-panel__body" id="assistant-body" hidden>
+    <div class="assistant-panel__header">
+      <div>
+        <h2 id="assistant-title">Election Assistant</h2>
+        <p>Ask about registration, forms, polling day, documents, or timelines.</p>
+      </div>
+      <button class="assistant-panel__close" id="assistant-close" aria-label="Close election assistant">✕</button>
+    </div>
+    <div class="assistant-panel__messages" id="assistant-messages" aria-live="polite" aria-label="Assistant conversation">
+      <div class="assistant-message assistant-message--bot">
+        Hi, I can guide you through the voting process. Try: "I moved house", "How do I register?", or "What should I carry on voting day?"
+      </div>
+    </div>
+    <form class="assistant-panel__form" id="assistant-form">
+      <label class="sr-only" for="assistant-input">Ask the election assistant</label>
+      <input id="assistant-input" class="assistant-panel__input" type="text" autocomplete="off" placeholder="Ask a voting question..." />
+      <button class="btn btn--primary btn--sm" type="submit">Ask</button>
+    </form>
+    <div class="assistant-panel__chips" aria-label="Suggested questions">
+      <button type="button" data-question="How do I register as a new voter?">New voter</button>
+      <button type="button" data-question="Which form is used to shift my address?">Shift address</button>
+      <button type="button" data-question="What documents should I keep ready?">Documents</button>
+      <button type="button" data-question="What should I carry on voting day?">Voting day</button>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/app.js"></script>
+<script src="js/registration.js"></script>
+<script src="js/polling-finder.js"></script>
+<script src="js/queue-status.js"></script>
+<script src="js/timeline.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "my-vote-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive voter education assistant demo.",
+  "scripts": {
+    "test": "node tests/smoke.test.js"
+  }
+}
